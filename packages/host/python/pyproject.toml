@@ -1,0 +1,17 @@
+[project]
+name = "ad-hoc-ab-ante-host"
+version = "0.1.0"
+description = "What stands behind the door of the ad hoc & ab ante protocol: seats, queues, open questions, over memory or one SQLite file."
+license = { text = "MIT" }
+requires-python = ">=3.9"
+# It needs `ad-hoc-ab-ante-http`, from this repository. Not declared while nobody holds that name on PyPI: pip would look for it there,
+# and run whatever a stranger put under it. To be declared on the day both are published.
+dependencies = []
+classifiers = ["Private :: Do Not Upload"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["ad_hoc_ab_ante_host"]

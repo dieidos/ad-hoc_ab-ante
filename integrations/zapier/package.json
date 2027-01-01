@@ -1,0 +1,14 @@
+{
+  "name": "ad-hoc-ab-ante-zapier",
+  "version": "0.1.0",
+  "description": "The Zapier app of the ad hoc & ab ante protocol: hook triggers that subscribe on their own (REST Hooks), a polling trigger, reply and raise-a-hand actions.",
+  "license": "MIT",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test test/binding.test.js"
+  },
+  "dependencies": {
+    "zapier-platform-core": "*"
+  }
+}

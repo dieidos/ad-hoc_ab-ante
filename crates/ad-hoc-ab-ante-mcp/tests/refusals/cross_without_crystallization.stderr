@@ -1,0 +1,17 @@
+error[E0308]: arguments to this function are incorrect
+  --> tests/refusals/cross_without_crystallization.rs:24:13
+   |
+24 |     let _ = project("s", "test.thing", &e, &InClear);
+   |             ^^^^^^^ ---  ------------ expected `&Crystallization`, found `&str`
+   |                     |
+   |                     expected `&Session`, found `&str`
+   |
+   = note: expected reference `&Session`
+              found reference `&'static str`
+   = note: expected reference `&Crystallization`
+              found reference `&'static str`
+note: function defined here
+  --> src/projection.rs
+   |
+   | pub fn project<P, U>(
+   |        ^^^^^^^

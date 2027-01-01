@@ -1,0 +1,53 @@
+# ⛳ **An EXTERNAL consumer, outside the workspace** — the owner's decision of 2026-09-01:
+#    *"let her use the crate for real now! No fake! But all local for the moment! Yet prepare what
+#    comes next in Prod, soon…"*
+#
+# ⚠️ This crate is NOT a member of the workspace, and its empty `[workspace]` table detaches it
+#    deliberately. That is what gives it its value: the repository's fourteen other trials run
+#    INSIDE, and none showed that a third party could even compile against this crate.
+#
+#    *154 public items, and nothing proved they suffice.*
+[workspace]
+
+[package]
+name         = "consommateur"
+version      = "0.0.0"
+edition      = "2021"
+publish      = false
+# The floor of the higher of the two imported crates — measured, never inherited.
+rust-version = "1.75"
+
+[dependencies]
+# ── TODAY: by path, locally ───────────────────────────────────────────────────
+ad-hoc-ab-ante-core = { path = "../../crates/ad-hoc-ab-ante-core" }
+ad-hoc-ab-ante-mcp  = { path = "../../crates/ad-hoc-ab-ante-mcp" }
+#
+# ── TOMORROW: by repository, without changing a line of code ──────────────────
+#
+# ⛳ THE FORM RETAINED, and it is the one governance prescribes:
+# ad-hoc-ab-ante-core = { git = "https://github.com/dieidos/ad-hoc_ab-ante", branch = "main" }
+# ad-hoc-ab-ante-mcp  = { git = "https://github.com/dieidos/ad-hoc_ab-ante", branch = "main" }
+#
+# 🔑 It is NOT the branch that pins: it is the LOCK. `Cargo.lock` records
+#
+#    source = "git+https://github.com/dieidos/ad-hoc_ab-ante?branch=main#<commit fingerprint>"
+#
+#    ⟹ the complete fingerprint, literally. A consumer today writes `rev` (`spec/09`, A220). And `spec/06-amendments.md` prescribes: *the anchor
+#    point is the commit fingerprint, never the number*, since the version is SUSPENDED at `1.0.0`
+#    and corrected in place. The lock therefore holds the governance, and `cargo update` becomes
+#    the explicit, dated gesture that moves forward.
+#
+# ⛔ THE TAG WILL NOT DO, and it was measured:
+#
+#    v1.0.0 -> fd08cac     main -> 08933e5     gap: 13 commits, THE SAME DAY
+#
+#    A tag does not move; the number it carries does. ⟹ It designates a snapshot that ages **in
+#    silence**, under a name that does not say it has aged (A129).
+#    *Two states under a single name, and which one you get depends on the line you wrote.*
+#
+# 📌 These lines work **without changing anything else**: `ad-hoc-ab-ante-mcp` declares
+#    `ad-hoc-ab-ante-core = { path = "../ad-hoc-ab-ante-core", version = "1.0.0" }`, and cargo resolves that path
+#    INSIDE the cloned repository. That is the reason for the `version =` on that line.
+#
+# ✅ How to pin it is in `spec/09-access.md`. And the last step of `tools/verify.sh` **really fetches the crate by that
+#    route**, rather than asserting it.

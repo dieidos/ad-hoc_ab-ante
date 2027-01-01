@@ -1,0 +1,66 @@
+# The check chain, on a fresh machine: what exists only on one computer is caught here.
+#
+# It starts by hand. `tools/verify.sh` runs the same steps on your computer. In strict mode, a step that is skipped is a fault.
+# `tools/check-ci-contract.sh` holds these promises.
+name: verify
+
+on:
+  workflow_dispatch:
+
+# The chain reads. Its token can write nothing.
+permissions:
+  contents: read
+
+jobs:
+  chain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      # v7.0.1, named by its commit: a tag can be moved.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      # The lowest Rust versions are read in the manifests, never copied here.
+      - name: Toolchains
+        run: |
+          for c in crates/*/; do
+            v=$(grep -m1 '^rust-version[[:space:]]*=' "$c/Cargo.toml" | tr -dc '0-9.')
+            [ -n "$v" ] && echo "$v"
+          done | sort -u | while read -r v; do
+            echo "declared floor: $v"
+            rustup toolchain install "$v" --profile minimal
+          done
+          rustup component add clippy rustfmt
+          rustup target add wasm32-unknown-unknown
+
+      - name: wasm-pack
+        run: cargo install wasm-pack --version 0.15.0 --locked
+
+      # It reads the public list of the faults known in the dependencies.
+      - name: cargo-deny
+        run: cargo install cargo-deny --version 0.20.2 --locked
+
+      # For the packages: Python runs the module with wasmtime, and playwright opens real browser engines.
+      - name: Python tools and browsers
+        run: |
+          python3 -m venv "$RUNNER_TEMP/tools"
+          "$RUNNER_TEMP/tools/bin/pip" install --require-hashes --only-binary :all: -r tools/requirements.txt
+          "$RUNNER_TEMP/tools/bin/playwright" install --with-deps chromium webkit
+          echo "$RUNNER_TEMP/tools/bin" >> "$GITHUB_PATH"
+
+      # What builds the npm packages: the TypeScript compiler, held by its lock. No script of theirs runs.
+      - name: TypeScript compiler
+        run: npm ci --ignore-scripts --prefix packages/npm
+
+      # `cargo` fetches in a temporary folder, where the identity left by `checkout` is not seen. It is given here.
+      - name: Protocol access, for the git route
+        env:
+          T: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          U=https://github.com/dieidos/ad-hoc_ab-ante
+          git config --global url."https://x-access-token:$T@github.com/dieidos/ad-hoc_ab-ante".insteadOf "$U"
+
+      - name: The chain, in strict mode
+        env:
+          VERIFY_STRICT: "1"
+          CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+        run: sh tools/verify.sh

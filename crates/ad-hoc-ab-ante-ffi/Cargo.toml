@@ -1,0 +1,48 @@
+[package]
+name         = "ad-hoc-ab-ante-ffi"
+description  = "UniFFI target of the ad hoc & ab ante protocol - named consumer: a mobile application."
+version.workspace      = true
+edition.workspace      = true
+license.workspace      = true
+repository.workspace   = true
+# ⚠️ DOES NOT HOLD 1.75, with or without the tool flag - measured in both cases.
+# Separating the tool (the `tool` flag) did take `clap` out of the DELIVERED graph, but it did
+# not lower the floor. *An attempt of which one records only the success is reread as an obvious
+# step.* 1.85 is the MEASURED floor, not the true minimum.
+rust-version = "1.85"
+# ⚠️ This target DOES NOT HOLD the workshop's 1.75, and it is not its code:
+# UniFFI's toolchain pulls `clap`, which cargo 1.75 cannot resolve. 1.85 is the
+
+# NOT PUBLISHED - owner's decision, and the motive is written once, in A99: a publication on
+# crates.io is never withdrawn, so the decision must live in the manifest and not in a memory.
+publish = false
+
+[lib]
+# Native consumers can link the library statically or load it dynamically.
+crate-type = ["cdylib", "staticlib", "lib"]
+name = "ad_hoc_ab_ante_ffi"
+
+# The generator is vendored, and it ALONE carries the need for the `cli` flag.
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/bin/uniffi-bindgen.rs"
+required-features = ["tool"]
+
+[dependencies]
+ad-hoc-ab-ante-core     = { path = "../ad-hoc-ab-ante-core", version = "1.0.0" }
+ad-hoc-ab-ante-envelope = { path = "../ad-hoc-ab-ante-envelope" }
+# The native app's Signer (A217): the binding's own sign and verify, and the zeroing of the secret.
+ad-hoc-ab-ante-http     = { path = "../ad-hoc-ab-ante-http", version = "1.0.0" }
+zeroize          = { version = "1" }
+serde_json       = { version = "1" }
+# ⚠️ WITHOUT the `cli` flag: it serves only the `uniffi-bindgen` binary, never the library a
+#    mobile application imports. Delivered, it pulls `clap` - and made the consumer pay for a
+#    dependency it will never run.
+uniffi = { version = "0.28" }
+
+[features]
+# Exists only for the generation binary. A consumer never enables it.
+tool = ["uniffi/cli"]
+
+[build-dependencies]
+uniffi = { version = "0.28", features = ["build"] }

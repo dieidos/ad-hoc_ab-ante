@@ -1,0 +1,36 @@
+{
+  "name": "n8n-nodes-ad-hoc-ab-ante",
+  "version": "0.1.0",
+  "description": "n8n nodes for the ad hoc & ab ante protocol: an Ab ante Trigger (pushed), an Ad hoc Trigger (polled), an Ad hoc node (reply, ask).",
+  "license": "MIT",
+  "private": true,
+  "keywords": [
+    "n8n-community-node-package",
+    "ad-hoc-ab-ante",
+    "webhook"
+  ],
+  "main": "index.js",
+  "scripts": {
+    "build": "tsc",
+    "test": "node --experimental-strip-types --no-warnings --test test/abante.test.ts"
+  },
+  "files": [
+    "dist"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/AdHocAbAnteApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/AbAnteTrigger/AbAnteTrigger.node.js",
+      "dist/nodes/AdHocTrigger/AdHocTrigger.node.js",
+      "dist/nodes/AdHoc/AdHoc.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "n8n-workflow": "2.16.0",
+    "typescript": "5.8.3"
+  }
+}

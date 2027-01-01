@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = ["crates/ad-hoc-ab-ante-core", "crates/ad-hoc-ab-ante-mcp", "crates/ad-hoc-ab-ante-wasm", "crates/ad-hoc-ab-ante-ffi", "crates/ad-hoc-ab-ante-envelope", "crates/ad-hoc-ab-ante-http", "crates/ad-hoc-ab-ante-host", "crates/ad-hoc-ab-ante-host-sqlite", "crates/ad-hoc-ab-ante-zone", "crates/ad-hoc-ab-ante-abi", "crates/ad-hoc-ab-ante-wiped", "crates/ad-hoc-ab-ante-link"]
+
+[workspace.package]
+version    = "1.0.0"
+edition    = "2021"
+license    = "MIT"
+repository = "https://github.com/dieidos/ad-hoc_ab-ante"
+# ⛔ NO `rust-version` here, and it is deliberate (A96). Each crate declares its own, and the
+#    floors DIFFER: a single number for four crates is an average, not a promise.
+#    *An inherited floor is a promise invisible in the manifest that carries it.*
+
+# The specification and the crate carry ONE SINGLE version: a change of arbitration is a major
+# change on the same footing as a change of signature.
+# See spec/06-amendments.md.

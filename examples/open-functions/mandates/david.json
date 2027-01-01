@@ -1,0 +1,14 @@
+{
+  "role": "david", "for": "David", "purpose": "Check one score together.", "relay": "http://localhost:8787", "minutes": 60,
+  "asker_provider": null,
+  "peer": { "role": "alice", "asker_provider": "Anthropic" },
+  "offers": {
+    "check": {
+      "says": "Checks a score against its sample.", "provider": "Anthropic", "function": "../functions/model.mjs", "env": ["ANTHROPIC_API_KEY"],
+      "expected": ["yes", "no"],
+      "layers": [{ "name": "method", "file": "method.txt", "yes": "given" }, { "name": "sample", "file": "sample.txt", "yes": "ask" }]
+    }
+  },
+  "calls": {},
+  "limits": { "runs": 20, "text_bytes": 600, "output_bytes": 8192, "seconds": 120 }
+}

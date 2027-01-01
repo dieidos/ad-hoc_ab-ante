@@ -1,0 +1,29 @@
+[package]
+name         = "ad-hoc-ab-ante-zone"
+description  = "The zone of the ad hoc & ab ante protocol: the agreement several participants sign, its gestures, and the meeting that opens it (A222)."
+version.workspace      = true
+edition.workspace      = true
+license.workspace      = true
+repository.workspace   = true
+rust-version = "1.75"
+
+# NOT PUBLISHED - owner's decision, the motive in A99.
+publish = false
+
+[dependencies]
+ad-hoc-ab-ante-core     = { path = "../ad-hoc-ab-ante-core", version = "1.0.0" }
+ad-hoc-ab-ante-envelope = { path = "../ad-hoc-ab-ante-envelope", version = "1.0.0" }
+# The messages the agreement lets through, and the words that link them.
+ad-hoc-ab-ante-http     = { path = "../ad-hoc-ab-ante-http", version = "1.0.0" }
+ed25519-dalek           = { version = "2" }
+# A place kept is sealed under the cipher of the envelope (A225). Already in the lock.
+chacha20poly1305        = { version = "0.10", default-features = false, features = ["alloc"] }
+sha2                    = { version = "0.10" }
+serde_json              = { version = "1" }
+# The invitation's key is compared in constant time. Already in the lock.
+subtle                  = { version = "2" }
+zeroize                 = { version = "1" }
+
+[dev-dependencies]
+# The trials read and write messages; the vectors are lines of JSON.
+serde_json              = { version = "1" }

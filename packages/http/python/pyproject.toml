@@ -1,0 +1,15 @@
+[project]
+name = "ad-hoc-ab-ante-http"
+version = "0.1.0"
+description = "The HTTP binding of the ad hoc & ab ante protocol: both halves, Standard Webhooks signatures, strict reading, the destination guard."
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = []
+classifiers = ["Private :: Do Not Upload"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["ad_hoc_ab_ante_http"]

@@ -1,0 +1,39 @@
+# Where a participant may send: `yes` or `no`, a tab, then the address. HTTPS anywhere; plain HTTP to this same computer only.
+# Four numbers joined by dashes are an IPv4 address: read them with dots.
+yes	https://consumer.example/base/read
+yes	HTTPS://consumer.example
+yes	https://consumer.example:8443/base?x=1
+yes	https://localhost/read
+yes	https://192-168-1-4/read
+yes	http://localhost/read
+yes	http://LocalHost:8080/read
+yes	http://127-0-0-1:8080
+yes	http://[::1]:8080/read
+no	http://consumer.example/read
+no	http://192-168-1-4/read
+no	http://localhost.consumer.example/read
+no	http://localhost@consumer.example/read
+no	http://localhost:80@consumer.example/read
+no	http://localhost:x@consumer.example/read
+no	https://name:word@consumer.example/read
+no	http://127-0-0-1.consumer.example/read
+no	http://127-0-0-2/read
+no	http://127.1/read
+no	http://0-0-0-0/read
+no	http://[::]/read
+no	http://[::1].consumer.example/read
+no	http://localhost\@consumer.example/read
+no	https://consumer.example\read
+no	http://localhost\.consumer.example/read
+no	https:\\consumer.example/read
+no	https:/consumer.example/read
+no	https:consumer.example/read
+no	https:///consumer.example/read
+no	https://
+no	http://localhost /read
+no	 https://consumer.example/read
+no	ftp://localhost/read
+no	file:///read
+no	//consumer.example/read
+no	/read
+no	consumer.example/read

@@ -1,0 +1,26 @@
+error[E0277]: the trait bound `Seed: From<&str>` is not satisfied
+ --> tests/refusals/write_without_ticket.rs:6:74
+  |
+6 |     j.record(Actor("moi".into()), None, Provenance::ByHand, Seed(1), "a".into());
+  |                                                                          ^^^^ the trait `From<&str>` is not implemented for `Seed`
+  |
+  = note: required for `&str` to implement `Into<Seed>`
+
+error[E0061]: this method takes 6 arguments but 5 arguments were supplied
+ --> tests/refusals/write_without_ticket.rs:6:7
+  |
+6 |     j.record(Actor("moi".into()), None, Provenance::ByHand, Seed(1), "a".into());
+  |       ^^^^^^ -------------------                            ------- expected `String`, found `Seed`
+  |              |
+  |              argument #1 of type `WriteTicket` is missing
+  |
+note: method defined here
+ --> src/journal.rs
+  |
+  |     pub fn record(
+  |            ^^^^^^
+help: provide the argument
+  |
+6 -     j.record(Actor("moi".into()), None, Provenance::ByHand, Seed(1), "a".into());
+6 +     j.record(/* WriteTicket */, Actor("moi".into()), None, Provenance::ByHand, "a".into(), /* String */);
+  |

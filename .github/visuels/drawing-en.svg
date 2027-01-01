@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 612" width="1000" height="612" role="img" aria-labelledby="t d">
+<title id="t">Each takes a turn to host, with no required server</title><desc id="d">In a zone, Alice hosts this time, with no required server. What she brings passes through her yes and reaches the shared board. A prepared question comes to David, with its reason and its deadline. He answers, or not. Both views stay. Someone observes what follows and prepares the next question. At the next meeting, the roles are swapped.</desc>
+<style>*{animation:none!important}@media (prefers-color-scheme:dark){[fill="#241A2E"]{fill:#F0F2F5}[stroke="#241A2E"]{stroke:#F0F2F5}[fill="#5C5364"]{fill:#8B95A8}[stroke="#5C5364"]{stroke:#8B95A8}[fill="#2F4E85"]{fill:#8FAADC}[stroke="#2F4E85"]{stroke:#8FAADC}[fill="#6B4A88"]{fill:#CFAFE7}[stroke="#6B4A88"]{stroke:#CFAFE7}[fill="#7A5A00"]{fill:#FFD965}[stroke="#7A5A00"]{stroke:#FFD965}[fill="#3C6B2A"]{fill:#A9D18E}[stroke="#3C6B2A"]{stroke:#A9D18E}[fill="#A85F3E"]{fill:#F2BFA3}[stroke="#A85F3E"]{stroke:#F2BFA3}[fill="#E8EBF6"]{fill:#202835}[stroke="#E8EBF6"]{stroke:#202835}[fill="#F3ECF8"]{fill:#2A2936}[stroke="#F3ECF8"]{stroke:#2A2936}[fill="#FBF3E2"]{fill:#312F23}[stroke="#FBF3E2"]{stroke:#312F23}[fill="#ECF1E8"]{fill:#242E29}[stroke="#ECF1E8"]{stroke:#242E29}[fill="#F9F2F2"]{fill:#2F2B2C}[stroke="#F9F2F2"]{stroke:#2F2B2C}[fill="#FAF8FB"]{fill:#0D1117}[stroke="#FAF8FB"]{stroke:#0D1117}[fill="#FFFFFF"]{fill:#151A24}[stroke="#FFFFFF"]{stroke:#151A24}[fill="#C8C0D0"]{fill:#4A5163}[stroke="#C8C0D0"]{stroke:#4A5163}}</style>
+<rect width="1000" height="612" rx="18" fill="#FAF8FB"/>
+<text x="500" y="42" text-anchor="middle" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="25" font-weight="600" fill="#241A2E">Each takes a turn to host, with no required server</text>
+<rect x="235" y="100" width="530" height="350" rx="40" fill="#E8EBF6" stroke="#2F4E85" stroke-width="1.9" stroke-dasharray="9 7"/>
+<text x="500" y="178" text-anchor="middle" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="14.5" font-weight="700" fill="#2F4E85">A ZONE · a purpose, rules, an end</text>
+<path d="M401.0 74.0 H599.0 L615.0 105 L599.0 136.0 H401.0 L385.0 105 Z" fill="#FFFFFF" stroke="#241A2E" stroke-width="2" stroke-linejoin="round"/>
+<text x="500" y="103" text-anchor="middle" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#241A2E">Alice hosts</text>
+<text x="500" y="123" text-anchor="middle" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="13.5" font-weight="500" fill="#5C5364">this time</text>
+<text x="24" y="150" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#7A5A00">AD HOC · what arrives</text>
+<text x="976" y="150" text-anchor="end" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#6B4A88">AB ANTE · what is ready</text>
+<path d="M61.0 175.0 H169.0 L185.0 200 L169.0 225.0 H61.0 L45.0 200 Z" fill="#FBF3E2" stroke="#7A5A00" stroke-width="2" stroke-linejoin="round"/>
+<text x="115" y="206" text-anchor="middle" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#241A2E">Alice</text>
+<path d="M831.0 175.0 H939.0 L955.0 200 L939.0 225.0 H831.0 L815.0 200 Z" fill="#F3ECF8" stroke="#6B4A88" stroke-width="2" stroke-linejoin="round"/>
+<text x="885" y="206" text-anchor="middle" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#241A2E">David</text>
+<rect x="27" y="236" width="176" height="70" rx="12" fill="#FFFFFF" stroke="#7A5A00" stroke-width="1.9" stroke-dasharray="5 5"/>
+<text x="115" y="266" text-anchor="middle" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#241A2E">At her place</text>
+<text x="115" y="289" text-anchor="middle" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="14.5" font-weight="500" fill="#5C5364">file, drafts</text>
+<rect x="797" y="236" width="176" height="70" rx="12" fill="#FFFFFF" stroke="#6B4A88" stroke-width="1.9" stroke-dasharray="5 5"/>
+<text x="885" y="266" text-anchor="middle" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="16" font-weight="700" fill="#241A2E">At his place</text>
+<text x="885" y="289" text-anchor="middle" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="14.5" font-weight="500" fill="#5C5364">his notes</text>
+<path d="M203 271 H388 M379 264 L389 271 L379 278" fill="none" stroke="#7A5A00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M614 271 H793 M784 264 L794 271 L784 278" fill="none" stroke="#6B4A88" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M885 306 V354 Q885 370 869 370 H586 Q570 370 570 354 V322 M563 331 L570 321 L577 331" fill="none" stroke="#7A5A00" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M480 316 V370 M473 361 L480 371 L487 361 M425 374 V322 M418 331 L425 321 L432 331" fill="none" stroke="#241A2E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M235 258 L248 271 L235 284 L222 271 Z" fill="#FAF8FB" stroke="#241A2E" stroke-width="2.4"/>
+<text x="226" y="330" text-anchor="end" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="14.5" font-weight="700" fill="#241A2E">her yes</text>
+<path d="M765 357 L778 370 L765 383 L752 370 Z" fill="#FAF8FB" stroke="#241A2E" stroke-width="2.4"/>
+<text x="776" y="402" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="14.5" font-weight="700" fill="#241A2E">his yes</text>
+<text x="320" y="259" text-anchor="middle" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="14.5" font-weight="600" fill="#241A2E">she brings</text>
+<text x="692" y="259" text-anchor="middle" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="14.5" font-weight="600" fill="#241A2E">he is asked</text>
+<text x="688" y="293" text-anchor="middle" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#5C5364">why, until when</text>
+<text x="662" y="361" text-anchor="middle" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="14.5" font-weight="600" fill="#241A2E">he answers, or not</text>
+<rect x="390" y="226" width="224" height="90" rx="12" fill="#FFFFFF" stroke="#2F4E85" stroke-width="1.9"/>
+<text x="502" y="264" text-anchor="middle" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#241A2E">The shared board</text>
+<text x="502" y="290" text-anchor="middle" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="14.5" font-weight="500" fill="#5C5364">yes · no: both stay</text>
+<rect x="345" y="374" width="190" height="60" rx="12" fill="#FFFFFF" stroke="#241A2E" stroke-width="1.9"/>
+<text x="440" y="400" text-anchor="middle" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="14.5" font-weight="600" fill="#241A2E">Someone observes,</text>
+<text x="440" y="420" text-anchor="middle" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="14.5" font-weight="600" fill="#241A2E">then asks again</text>
+<text x="500" y="494" text-anchor="middle" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#241A2E">At the next meeting, the roles are swapped</text>
+<ellipse cx="300" cy="552" rx="100" ry="36" fill="#F3ECF8" stroke="#6B4A88" stroke-width="2.4"/>
+<ellipse cx="500" cy="552" rx="100" ry="36" fill="#ECF1E8" stroke="#3C6B2A" stroke-width="2.4"/>
+<ellipse cx="700" cy="552" rx="100" ry="36" fill="#FAF8FB" stroke="#5C5364" stroke-width="2.4" stroke-dasharray="6 6"/>
+<text x="300" y="558" text-anchor="middle" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#241A2E">David hosts</text>
+<text x="500" y="558" text-anchor="middle" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#241A2E">Zoe hosts</text>
+<text x="700" y="558" text-anchor="middle" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="16" font-weight="600" fill="#5C5364">zone over</text>
+</svg>

@@ -1,0 +1,16 @@
+{
+  "name": "ad-hoc-ab-ante-npm-build",
+  "version": "0.0.0",
+  "description": "What builds the npm packages. Never published.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node --test test/installed.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "typescript": "5.8.3"
+  }
+}

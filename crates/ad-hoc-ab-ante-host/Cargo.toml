@@ -1,0 +1,23 @@
+[package]
+name         = "ad-hoc-ab-ante-host"
+description  = "What stands behind the door of the ad hoc & ab ante protocol: seats, queues, open questions, and what was already seen (chapter 18)."
+version.workspace      = true
+edition.workspace      = true
+license.workspace      = true
+repository.workspace   = true
+rust-version = "1.75"
+
+# NOT PUBLISHED - owner's decision, the motive in A99.
+publish = false
+
+[dependencies]
+ad-hoc-ab-ante-core = { path = "../ad-hoc-ab-ante-core", version = "1.0.0" }
+ad-hoc-ab-ante-http = { path = "../ad-hoc-ab-ante-http", version = "1.0.0" }
+base64     = { version = "0.21" }
+# Keys, tickets and secrets are drawn here: this crate is a server's, and the only one of the messages' that draws.
+getrandom  = { version = "0.2" }
+serde      = { version = "1", features = ["derive"] }
+serde_json = { version = "1" }
+sha2       = { version = "0.10" }
+# A reply's token is compared in constant time. Already in the lock.
+subtle     = { version = "2" }

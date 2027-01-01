@@ -1,0 +1,22 @@
+[package]
+name         = "ad-hoc-ab-ante-core"
+description  = "Core of the ad hoc & ab ante protocol: ordered journal, reconciliation, declared authority."
+version.workspace      = true
+edition.workspace      = true
+license.workspace      = true
+repository.workspace   = true
+# The floor, MEASURED with all flags and the lock in hand. It is to hold it that `space.rs` gives
+# up a standard-library method: *a consumer must not have to raise their version for us.*
+rust-version = "1.75"
+
+# The core does no input-output, no persistence, no network, no time.
+# `sha2` serves the chain of digests, and nothing else.
+# NOT PUBLISHED - owner's decision, and the motive is written once, in A99: a publication on
+# crates.io is never withdrawn, so the decision must live in the manifest and not in a memory.
+publish = false
+
+[dependencies]
+sha2 = { version = "0.10", default-features = false }
+
+[dev-dependencies]
+trybuild = "1"

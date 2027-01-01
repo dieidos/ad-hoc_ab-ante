@@ -1,0 +1,22 @@
+error[E0423]: cannot initialize a tuple struct which contains private fields
+  --> tests/refusals/emission_by_another_route.rs:10:13
+   |
+10 |     let _ = StatusEmission(Outgoing {
+   |             ^^^^^^^^^^^^^^
+   |
+   = note: a struct named `StatusEmission` exists in another namespace
+note: constructor is not visible here due to private fields
+  --> src/rule_status.rs
+   |
+   | pub struct StatusEmission(Outgoing);
+   |                           ^^^^^^^^ private field
+help: you might have meant to use the `new` associated function
+   |
+10 -     let _ = StatusEmission(Outgoing {
+11 -         session_id: "s".into(),
+12 -         author: "moi".into(),
+13 -         content: "une règle que je n'ai pas établie".into(),
+14 -         space: "ab-ante.rule:reinforced".into(),
+15 -     });
+10 +     let _ = StatusEmission::new(_, _, _, _);
+   |

@@ -1,0 +1,44 @@
+[package]
+name         = "ad-hoc-ab-ante-wasm"
+description  = "Browser target of the ad hoc & ab ante protocol."
+version.workspace      = true
+edition.workspace      = true
+license.workspace      = true
+repository.workspace   = true
+# ⚠️ DOES NOT HOLD the 1.75 of the other two, and it is not its code:
+# `wasm-bindgen-macro` requires rustc 1.77 or later. 1.85 is the floor MEASURED on this machine,
+# not the true minimum - *one does not declare what one has not compiled.*
+rust-version = "1.85"
+# ⚠️ This target DOES NOT HOLD the workshop's 1.75, and it is not its code:
+# `wasm-bindgen-shared` requires rustc 1.77 or later. 1.85 is the floor MEASURED on this machine,
+
+# NOT PUBLISHED - owner's decision, and the motive is written once, in A99: a publication on
+# crates.io is never withdrawn, so the decision must live in the manifest and not in a memory.
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+# A method called on an object already freed, or a number of the wrong kind, is refused in JavaScript, before it reaches the module: refused
+# inside, each one would keep a piece of the module's stack for good.
+[package.metadata.wasm-pack.profile.release.wasm-bindgen]
+debug-js-glue = true
+
+[dependencies]
+ad-hoc-ab-ante-core = { path = "../ad-hoc-ab-ante-core", version = "1.0.0" }
+wasm-bindgen = "0.2"
+# The demonstration writes what crosses as the HTTP binding writes it, and signs it (A198).
+ad-hoc-ab-ante-http = { path = "../ad-hoc-ab-ante-http", version = "1.0.0" }
+serde_json = { version = "1" }
+# The envelope in the browser (A213): seal, open and verify, with keys that are zeroed when the session ends.
+ad-hoc-ab-ante-envelope = { path = "../ad-hoc-ab-ante-envelope", version = "1.0.0" }
+# The meeting and the agreement (A222): every key stays in the module.
+ad-hoc-ab-ante-zone = { path = "../ad-hoc-ab-ante-zone", version = "1.0.0" }
+# Every byte the module gives back is zeroed first.
+ad-hoc-ab-ante-wiped = { path = "../ad-hoc-ab-ante-wiped", version = "1.0.0" }
+ed25519-dalek = { version = "2" }
+x25519-dalek = { version = "2", features = ["static_secrets"] }
+zeroize = { version = "1" }
+
+[dev-dependencies]
+wasm-bindgen-test = "0.3"

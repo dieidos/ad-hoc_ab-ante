@@ -1,0 +1,25 @@
+[package]
+name         = "ad-hoc-ab-ante-host-sqlite"
+description  = "A store in one file for the host of the ad hoc & ab ante protocol: what it holds survives a stop (chapter 18)."
+version.workspace      = true
+edition.workspace      = true
+license.workspace      = true
+repository.workspace   = true
+# SQLite's own crates ask for a recent Rust, 1.89 or later. This is the version the trials were played on, and no lower one is
+# promised. The rest of the protocol keeps its lower floor: that is why this store is a crate apart.
+rust-version = "1.97.0"
+
+# NOT PUBLISHED - owner's decision, the motive in A99.
+publish = false
+
+[dependencies]
+ad-hoc-ab-ante-host = { path = "../ad-hoc-ab-ante-host", version = "1.0.0" }
+# `bundled`: the SQLite compiled here, and not whichever the computer has. From 0.41 on: before, that SQLite could give back
+# stale memory for a file somebody had crafted (RUSTSEC-2026-0459).
+rusqlite   = { version = "0.44", features = ["bundled"] }
+serde_json = { version = "1" }
+
+[dev-dependencies]
+# The trials, and the example they talk to.
+ad-hoc-ab-ante-core = { path = "../ad-hoc-ab-ante-core", version = "1.0.0" }
+ad-hoc-ab-ante-http = { path = "../ad-hoc-ab-ante-http", version = "1.0.0" }

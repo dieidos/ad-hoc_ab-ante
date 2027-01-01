@@ -1,0 +1,100 @@
+# ad hoc & ab ante - the vectors of the link (chapter 19): what two sides say to each other once their link is open.
+# Written by hand. `packages/link/python/tests/test_three_languages.py` replays them against each of the three languages, in its own process.
+#
+# The side tried is the guest. It opened three functions: `echo` answers what it is given, `fails` always fails, `heard` answers nothing.
+# Each value is JSON, and is compared as JSON: neither the spaces nor the order of the names count.
+#   do      what its program asks                       comes   what the other side sends: the topic, then `content`
+#   leaves  what must leave: the topic, then `content`  told    what its program must learn
+# ID is the identifier of the last call that left: 32 hexadecimal digits, drawn at random. A step with no `leaves` lets nothing leave.
+
+# Three whole invitations, with the agreement inside, byte by byte, as `listen` writes them at 1700000000 for an hour. Whoever writes this same text can be read,
+# and `terms` accepts these three. The second is reversible, and cites; the third uses every other option, and waits five minutes. The keys are examples: nobody holds the other half.
+invitation.01={"spec":"ad-hoc-ab-ante-meeting/1","host":"http://localhost/","offer":{"spec":"ad-hoc-ab-ante-zone/1","zone":"000102030405060708090a0b0c0d0e0f","revision":1,"follows":null,"purpose":"Talk together.","host":{"key":"5866666666666666666666666666666666666666666666666666666666666666","exchange":"0900000000000000000000000000000000000000000000000000000000000000","role":"host","successor":null},"members":[{"role":"guest","places":1,"nature":"any","needed":true},{"role":"host","places":1,"nature":"any","needed":true}],"spaces":["message"],"passes":[{"from":"host","to":["guest"],"kind":"statement","spaces":["message"],"codes":[],"mentions":[]},{"from":"guest","to":["host"],"kind":"statement","spaces":["message"],"codes":[],"mentions":[]}],"onward":[],"reads":"after","renewal":3600,"ends":{"deadline":1700003600,"event":null,"closed_by":"any"},"ends_without":["guest","host"],"keeps":[],"clear":"everything"},"offer_at":null,"bindings":["ad-hoc-ab-ante-http/1","ad-hoc-ab-ante-link/1"],"deadline":1700000900,"key":"0707070707070707070707070707070707070707070707070707070707070707"}
+invitation.02={"spec":"ad-hoc-ab-ante-meeting/1","host":"http://localhost/","offer":{"spec":"ad-hoc-ab-ante-zone/1","zone":"000102030405060708090a0b0c0d0e0f","revision":1,"follows":null,"purpose":"Réparer \"un\" 🌿","host":{"key":"5866666666666666666666666666666666666666666666666666666666666666","exchange":"0900000000000000000000000000000000000000000000000000000000000000","role":"host","successor":null},"members":[{"role":"guest","places":1,"nature":"any","needed":true},{"role":"host","places":1,"nature":"any","needed":true}],"spaces":["a","é"],"passes":[{"from":"host","to":["guest"],"kind":"statement","spaces":["a","é"],"codes":[],"mentions":[]},{"from":"guest","to":["host"],"kind":"statement","spaces":["a","é"],"codes":[],"mentions":[]}],"onward":[],"reads":"after","renewal":3600,"ends":{"deadline":1700003600,"event":null,"closed_by":"any"},"ends_without":["guest","host"],"keeps":[],"clear":"everything","again":true,"cites":"abababababababababababababababababababababababababababababababab"},"offer_at":null,"bindings":["ad-hoc-ab-ante-http/1","ad-hoc-ab-ante-link/1"],"deadline":1700000900,"key":"0707070707070707070707070707070707070707070707070707070707070707"}
+invitation.03={"spec":"ad-hoc-ab-ante-meeting/1","host":"http://localhost/","offer":{"spec":"ad-hoc-ab-ante-zone/1","zone":"000102030405060708090a0b0c0d0e0f","revision":1,"follows":null,"purpose":"Talk together.","host":{"key":"5866666666666666666666666666666666666666666666666666666666666666","exchange":"0900000000000000000000000000000000000000000000000000000000000000","role":"host","successor":null},"members":[{"role":"guest","places":1,"nature":"person","needed":true},{"role":"host","places":1,"nature":"person","needed":true}],"spaces":["both","down","up"],"passes":[{"from":"host","to":["guest"],"kind":"statement","spaces":["both","down"],"codes":[],"mentions":[]},{"from":"guest","to":["host"],"kind":"statement","spaces":["both","up"],"codes":[],"mentions":[]}],"onward":[],"reads":"after","renewal":3600,"ends":{"deadline":1700003600,"event":null,"closed_by":"any"},"ends_without":["guest","host"],"keeps":[{"what":"the folder","by":"guest","use":"read \"it\"","until":null},{"what":"a list","by":"host","use":"é","until":1700090000}],"clear":"everything"},"offer_at":null,"bindings":["ad-hoc-ab-ante-http/1","ad-hoc-ab-ante-link/1"],"deadline":1700000300,"key":"0707070707070707070707070707070707070707070707070707070707070707"}
+# The same three, short, each with its way. Whoever reads the short one writes the long one above, byte by byte.
+short.01={"text":"ABANTE1:AEAAAAICAMCAKBQHBAEQUCYMBUHA6WDGMZTGMZTGMZTGMZTGMZTGMZTGMZTGMZTGMZTGMZTGMZTGMZTGBEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYAABSVH5EEAAAGKU77CAAAADQQBVKGC3DLEB2G6Z3FORUGK4ROAEDG2ZLTONQWOZIAAAAAA","way":""}
+short.02={"text":"ABANTE1:AEBQAAICAMCAKBQHBAEQUCYMBUHA6WDGMZTGMZTGMZTGMZTGMZTGMZTGMZTGMZTGMZTGMZTGMZTGMZTGBEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOB5LVOV2XK5LVOV2XK5LVOV2XK5LVOV2XK5LVOV2XK5LVOV2XK5LVMAAAZKT6SCAAADFKP7RAAAABYIBCUWDVFYGC4TFOIQCE5LOEIQPBH4MX4BAAYIBYOUQAAAAA3B2T4E7RS7Q","way":"é🌿"}
+short.03={"text":"ABANTE1:AECAAAICAMCAKBQHBAEQUCYMBUHA6WDGMZTGMZTGMZTGMZTGMZTGMZTGMZTGMZTGMZTGMZTGMZTGMZTGBEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYHA4DQOBYAABSVH4RMAAAGKU77CAAAADQQBVKGC3DLEB2G6Z3FORUGK4ROAEBWE33UNAAQGZDPO5XACALVOABACAAAAAAAAAAJORUGKIDGN5WGIZLSBBZGKYLEEARGS5BCAAAAAZKVKCIAKYJANRUXG5ABYOUQY43FMFWGKZBNOJSWYYLZ","way":"sealed-relay"}
+
+# To publish: nothing comes back.
+story.01={"do":{"publish":["heard",{"text":"été 🌿","n":[1,null,true]}]},"leaves":["heard",{"data":{"text":"été 🌿","n":[1,null,true]}}]}
+story.02={"comes":["heard",{"data":"hello"}],"told":{"heard":"hello"}}
+# What is absent is null.
+story.03={"comes":["heard",{}],"told":{"heard":null}}
+
+# To call: one answer, on the same topic, that cites the call.
+story.10={"do":{"call":["echo",[1,2],20000]},"leaves":["echo",{"call":"ID","data":[1,2]}]}
+story.11={"comes":["echo",{"reply":"ID","data":3}],"told":{"answer":3}}
+story.12={"do":{"call":["echo",1,20000]},"leaves":["echo",{"call":"ID","data":1}]}
+story.13={"comes":["echo",{"reply":"ID"}],"told":{"answer":null}}
+story.14={"do":{"call":["echo",1,20000]},"leaves":["echo",{"call":"ID","data":1}]}
+story.15={"comes":["echo",{"reply":"ID","error":true}],"told":{"refused":"Failed"}}
+# An answer serves once, on the topic of its call, and only if it was asked.
+story.16={"comes":["echo",{"reply":"ID","data":3}],"told":{"error":"NotAsked"}}
+story.17={"do":{"call":["echo",1,20000]},"leaves":["echo",{"call":"ID","data":1}]}
+story.18={"comes":["heard",{"reply":"ID","data":3}],"told":{"error":"NotAsked"}}
+story.19={"comes":["echo",{"reply":"ID","data":4}],"told":{"answer":4}}
+
+# To be called: the answer, or that it failed, never why.
+story.20={"comes":["echo",{"call":"00000000000000000000000000000001","data":{"a":[]}}],"leaves":["echo",{"reply":"00000000000000000000000000000001","data":{"a":[]}}]}
+story.21={"comes":["echo",{"call":"00000000000000000000000000000002"}],"leaves":["echo",{"reply":"00000000000000000000000000000002","data":null}]}
+story.22={"comes":["fails",{"call":"00000000000000000000000000000003","data":1}],"leaves":["fails",{"reply":"00000000000000000000000000000003","error":true}]}
+story.23={"comes":["heard",{"call":"00000000000000000000000000000004","data":1}],"leaves":["heard",{"reply":"00000000000000000000000000000004","error":true}],"told":{"error":"AnswersNothing"}}
+story.24={"comes":["nobody",{"call":"00000000000000000000000000000005","data":1}],"leaves":["nobody",{"reply":"00000000000000000000000000000005","error":true}],"told":{"error":"NoSubscriber"}}
+story.25={"comes":["echo",{"call":"5","data":1}],"told":{"error":"Malformed"}}
+
+# One of the four forms, or `Malformed`, and nothing changes: the call goes on waiting. A name that says nothing here is left aside.
+story.50={"do":{"call":["echo",1,20000]},"leaves":["echo",{"call":"ID","data":1}]}
+story.51={"comes":["echo",{"reply":"ID","data":7,"error":0}],"told":{"error":"Malformed"}}
+story.52={"comes":["echo",{"reply":"ID","error":false}],"told":{"error":"Malformed"}}
+story.53={"comes":["echo",{"reply":"ID","data":7,"error":true}],"told":{"error":"Malformed"}}
+story.54={"comes":["echo",{"reply":"ID","call":"ID","data":7}],"told":{"error":"Malformed"}}
+story.55={"comes":["echo",{"reply":"5","data":7}],"told":{"error":"Malformed"}}
+story.56={"comes":["echo",{"reply":"ID","data":8,"more":[1]}],"told":{"answer":8}}
+story.57={"comes":["echo",{"call":"0000000000000000000000000000000a","error":true}],"told":{"error":"Malformed"}}
+story.58={"comes":["echo",{"call":null,"data":1}],"told":{"error":"Malformed"}}
+story.59={"comes":["heard",{"data":1,"error":true}],"told":{"error":"Malformed"}}
+
+# Too late: it left, so nobody knows whether the function ran. The answer that comes afterwards is refused.
+story.30={"do":{"call":["echo",1,50]},"leaves":["echo",{"call":"ID","data":1}],"told":{"refused":"Timeout"}}
+story.31={"comes":["echo",{"reply":"ID","data":1}],"told":{"error":"NotAsked"}}
+
+# What the three languages do not all read alike leaves from nowhere, and enters nowhere.
+story.40={"do":{"publish":["heard",9007199254740993]},"told":{"refused":"BadNumber"}}
+story.41={"do":{"call":["echo",{"id":[-9007199254740992]},20000]},"told":{"refused":"BadNumber"}}
+story.42={"comes":["heard",{"data":9007199254740993}],"told":{"error":"BadNumber"}}
+story.43={"comes":["echo",{"call":"00000000000000000000000000000006","data":1e300}],"leaves":["echo",{"reply":"00000000000000000000000000000006","error":true}],"told":{"error":"BadNumber"}}
+story.47={"comes":["echo",{"call":"00000000000000000000000000000007","data":"\ud800"}],"leaves":["echo",{"reply":"00000000000000000000000000000007","error":true}],"told":{"error":"Malformed"}}
+story.48={"comes":["echo",{"call":"00000000000000000000000000000008","data":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}],"leaves":["echo",{"reply":"00000000000000000000000000000008","error":true}],"told":{"error":"TooDeep"}}
+story.49={"comes":["heard",{"data":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}],"told":{"error":"TooDeep"}}
+story.44={"do":{"call":["echo",1,20000]},"leaves":["echo",{"call":"ID","data":1}]}
+story.45={"comes":["echo",{"reply":"ID","data":9007199254740993}],"told":{"refused":"BadNumber"}}
+story.46={"comes":["heard",{"data":"\ud800"}],"told":{"error":"Malformed"}}
+
+# The same, written by hand: some languages cannot even hold these. The text of `content`, then the refusal
+# its program learns; a call also gets `error`.
+raw.01=["{\"call\":\"00000000000000000000000000000009\",\"data\":1e400}","BadNumber"]
+raw.02=["{\"call\":\"00000000000000000000000000000009\",\"data\":[[-1e999]]}","BadNumber"]
+raw.03=["{\"data\":1e400}","BadNumber"]
+
+# Data that crosses and comes back the same.
+same.01=9007199254740991
+same.02=-9007199254740991
+same.03=0.1
+same.04=122.416294033786585
+same.05=5e-324
+same.06=1.7976931348623157
+same.07="9007199254740993"
+same.08={"é":["\"","\\","\n","\t","🌿","\u0000","\u2028","</script>"],"":{}}
+same.09=[null,true,false,"",[],{}]
+
+# How many bytes of a long content each piece holds on `heard`, from a guest: all of them but the last.
+room.01=1296
+# One repeated character: the most that a guest puts on `heard` in one letter, then the most it may publish, in 64 pieces. One more is `TooLong`, and says by how
+# many bytes. Line ends and quotes, long to write in a letter, may leave as the only piece of one. What lies between the two leaves in as few pieces as it takes, and comes back whole.
+most.01=["a",1751,82933,1]
+most.02=["é",875,41466,1]
+most.03=["🌿",437,20733,3]
+most.04=["\n",642,41466,1]
+most.05=["\"",642,41466,1]

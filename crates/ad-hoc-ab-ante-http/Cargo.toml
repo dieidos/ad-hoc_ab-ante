@@ -1,0 +1,37 @@
+[package]
+name         = "ad-hoc-ab-ante-http"
+description  = "The HTTP binding of the ad hoc & ab ante protocol: the two doors on the wire, Standard Webhooks signatures, strict reading, the destination guard (A197)."
+version.workspace      = true
+edition.workspace      = true
+license.workspace      = true
+repository.workspace   = true
+rust-version = "1.75"
+
+# Named after the WHOLE protocol from its first line (A199): the crates born before it are renamed before publication.
+# Pure functions, like the envelope: no clock (`now` is given), no network, no store. The consumer carries.
+# NOT PUBLISHED - owner's decision, the motive in A99, revisited by A202 for the day the repository opens.
+publish = false
+
+[dependencies]
+ad-hoc-ab-ante-core = { path = "../ad-hoc-ab-ante-core", version = "1.0.0" }
+hmac         = { version = "0.12" }
+sha2         = { version = "0.10" }
+base64       = { version = "0.21" }
+serde_json   = { version = "1" }
+# A secret refused for its length is zeroed before the refusal (A217, Security G-2). Already in the lock.
+zeroize      = { version = "1" }
+# For the option `client` only: it draws the id of each call.
+getrandom    = { version = "0.2", optional = true }
+
+[features]
+# The ready participant: subscribe, read, hold the read, reply, ask, observe, receive. Off by default, so that this crate compiles
+# for a browser as it is. The destination guard and the strict reading are NOT behind it.
+client = ["dep:getrandom"]
+
+[[test]]
+name = "client"
+required-features = ["client"]
+
+[[example]]
+name = "participant"
+required-features = ["client"]

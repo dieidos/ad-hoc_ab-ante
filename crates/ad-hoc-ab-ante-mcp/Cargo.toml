@@ -1,0 +1,27 @@
+[package]
+name         = "ad-hoc-ab-ante-mcp"
+description  = "Binding of the ad hoc & ab ante protocol towards an MCP server: projection, elicitation."
+version.workspace      = true
+edition.workspace      = true
+license.workspace      = true
+repository.workspace   = true
+# MEASURED with all flags: the `ts` flag and `ts-rs` cost nothing more.
+# *A floor true only without the flags is a promise conditional on a condition nobody writes.*
+#
+rust-version = "1.75"
+
+# No transport, no executor. The consumer wraps their own client.
+# NOT PUBLISHED - owner's decision, and the motive is written once, in A99: a publication on
+# crates.io is never withdrawn, so the decision must live in the manifest and not in a memory.
+publish = false
+
+[features]
+# Generates the TypeScript bindings of the outgoing payload - and of it alone.
+ts = ["dep:ts-rs"]
+
+[dependencies]
+ad-hoc-ab-ante-core = { path = "../ad-hoc-ab-ante-core", version = "1.0.0" }
+ts-rs = { version = "10", optional = true }
+
+[dev-dependencies]
+trybuild = "1"

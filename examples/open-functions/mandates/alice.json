@@ -1,0 +1,10 @@
+{
+  "role": "alice", "for": "Alice", "purpose": "Check one score together.", "relay": "http://localhost:8787", "minutes": 60,
+  "asker_provider": "Anthropic",
+  "peer": { "role": "david", "asker_provider": null },
+  "offers": {},
+  "calls": {
+    "check": { "says": "Checks a score against its sample.", "provider": "Anthropic", "expected": ["yes", "no"], "layers": ["method", "sample"] }
+  },
+  "limits": { "runs": 1, "text_bytes": 600, "output_bytes": 8192, "seconds": 120 }
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>ad hoc &amp; ab ante — the protocol in 2 × 4 clicks</title>
+<style>
+  :root { --ink: #1d1d1f; --muted: #6b6b70; --line: #d9d9de; --adhoc: #2f6f4f; --abante: #6a3fa0; --bg: #fafafa; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #ececf1; --muted: #a0a0a8; --line: #3a3a40; --bg: #141416; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, sans-serif; color: var(--ink); background: var(--bg); }
+  header { padding: 16px; border-bottom: 1px solid var(--line); }
+  header h1 { margin: 0 0 4px; font-size: 18px; }
+  header p { margin: 0; color: var(--muted); }
+  main { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 12px; padding: 12px 16px; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  section { border: 1px solid var(--line); border-radius: 10px; padding: 12px; min-width: 0; }
+  h2 { margin: 0 0 8px; font-size: 15px; }
+  .adhoc h2 { color: var(--adhoc); } .abante h2 { color: var(--abante); }
+  button { display: block; width: 100%; margin: 6px 0; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--line);
+           background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+  button:disabled { opacity: .4; cursor: default; }
+  .adhoc button:not(:disabled) { border-color: var(--adhoc); } .abante button:not(:disabled) { border-color: var(--abante); }
+  .said { color: var(--muted); font-size: 13px; min-height: 2.6em; }
+  #wire { font: 12px/1.4 ui-monospace, monospace; overflow-x: auto; }
+  .event { border-left: 3px solid var(--line); padding: 4px 8px; margin: 8px 0; word-break: break-all; }
+  .event.ad_hoc { border-color: var(--adhoc); } .event.ab_ante { border-color: var(--abante); }
+  .event .head { font-weight: 600; word-break: normal; }
+  .refused { color: #b3261e; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  .pair div { border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+  footer { padding: 0 16px 16px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>ad hoc &amp; ab ante — the whole protocol in 2 × 4 clicks</h1>
+  <p>User 1 brings what is situated (<em>ad hoc</em>); User 2 prepares for someone (<em>ab ante</em>). The crate itself runs
+     in this page. The gate in the middle is simulated here: <strong>this page calls no server</strong>.</p>
+</header>
+<main>
+  <section class="adhoc">
+    <h2>User 1 · ad hoc</h2>
+    <button id="b1">1 · Write</button>
+    <button id="b2" disabled>2 · Publish — yes</button>
+    <button id="b5" disabled>5 · Reply</button>
+    <button id="b7" disabled>7 · See both</button>
+    <div class="said" id="u1"></div>
+    <div id="both"></div>
+  </section>
+  <section>
+    <h2>The gate — what crosses, signed (ad-hoc-ab-ante-http/1)</h2>
+    <div id="wire"></div>
+  </section>
+  <section class="abante">
+    <h2>User 2 · ab ante</h2>
+    <button id="b3" disabled>3 · Look</button>
+    <button id="b4" disabled>4 · Ask User 1</button>
+    <button id="b6" disabled>6 · Decide</button>
+    <button id="b8" disabled>8 · Withdraw</button>
+    <div class="said" id="u2"></div>
+  </section>
+</main>
+<footer>The page's security policy allows no connection outside itself (<code>connect-src 'self'</code>).
+  Unanswered, a request lapses after 60 s and a new one follows it, without a click.</footer>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

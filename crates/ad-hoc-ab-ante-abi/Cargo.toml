@@ -1,0 +1,23 @@
+[package]
+name         = "ad-hoc-ab-ante-abi"
+description  = "The ad hoc & ab ante protocol as one WebAssembly file without JavaScript, for the Node and Python packages."
+version.workspace      = true
+edition.workspace      = true
+license.workspace      = true
+repository.workspace   = true
+rust-version = "1.75"
+publish = false
+build = "build.rs"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+ad-hoc-ab-ante-core     = { path = "../ad-hoc-ab-ante-core", version = "1.0.0" }
+ad-hoc-ab-ante-envelope = { path = "../ad-hoc-ab-ante-envelope", version = "1.0.0" }
+ad-hoc-ab-ante-http     = { path = "../ad-hoc-ab-ante-http", version = "1.0.0" }
+ad-hoc-ab-ante-zone     = { path = "../ad-hoc-ab-ante-zone", version = "1.0.0" }
+ad-hoc-ab-ante-wiped    = { path = "../ad-hoc-ab-ante-wiped", version = "1.0.0" }
+ed25519-dalek           = { version = "2" }
+serde_json              = { version = "1" }
+zeroize                 = { version = "1" }

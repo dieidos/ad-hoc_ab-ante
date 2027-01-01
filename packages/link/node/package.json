@@ -1,0 +1,12 @@
+{
+  "name": "ad-hoc-ab-ante-link",
+  "version": "1.0.0",
+  "description": "A private link between two programs, over any road that carries text: listen, connect, publish, subscribe, call, close, begin again.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./index.js", "./steps": "./steps.js", "./browser": "./browser.js", "./used-folder": "./used-folder.js", "./used-page": "./used-page.js" },
+  "files": ["index.js", "steps.js", "browser.js", "words.js", "agreed.js", "used.js", "used-folder.js", "used-page.js", "protocol.js", "module.js", "ad_hoc_ab_ante.wasm"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --expose-gc --test test/steps.test.mjs test/link.test.mjs test/opening.test.mjs test/memory.test.mjs test/long.test.mjs test/options.test.mjs test/used.test.mjs" }
+}

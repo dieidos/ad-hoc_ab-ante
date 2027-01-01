@@ -1,0 +1,45 @@
+/target/
+**/*.rs.bk
+# ⚠️ `Cargo.lock` is VERSIONED, against the usage for a library.
+#    Without it, cargo resolves afresh and picks versions requiring a more recent Rust:
+#    the floor promise is then measured against a graph that changes every day.
+#    *A promise measured against a moving target is not measured.*
+#    It constrains no consumer: a dependant recomputes its own.
+node_modules/
+/packages/types/dist/
+/integrations/n8n/dist/
+.DS_Store
+target/
+
+# ⚠️ An agent's session artefacts. They were invisible here — but through `.git/info/exclude`,
+#    which is LOCAL and is never versioned. Another clone does not have that file: `git add -A`
+#    would have staged a session identifier and a pid there.
+#
+#    A local exclusion is not a repository exclusion: it protects the machine that has it, and
+#    nobody else.
+.claude/
+
+# ⚠️ Python's compiled cache. It was VERSIONED: a `.pyc` of `check-spec-surface.py`, entered into
+#    the repository the day a session tool IMPORTED the guard instead of launching it.
+#    It regenerates as soon as one touches the guard -- so the chain's "tree intact" step would be
+#    red at the first pass following a guard fix, over a file nobody reads.
+#
+#    An artefact that regenerates has no history: versioning it manufactures a difference every
+#    time one works.
+#
+__pycache__/
+*.pyc
+
+# The demonstration's wasm package: built by wasm-pack on publication day (A198), never versioned.
+examples/browser-demo/pkg/
+/packages/http/python/build/
+/packages/http/python/*.egg-info/
+/packages/host/python/build/
+/packages/host/python/*.egg-info/
+# The two devices of the meeting run the browser module: built beside them, never versioned.
+examples/two-devices/pkg/
+# The one WebAssembly file both packages carry: built by `packages/build.py`, never versioned.
+/packages/link/node/ad_hoc_ab_ante.wasm
+/packages/link/python/ad_hoc_ab_ante_link/ad_hoc_ab_ante.wasm
+/packages/link/python/build/
+/packages/link/python/*.egg-info/

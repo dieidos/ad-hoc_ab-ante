@@ -1,0 +1,366 @@
+{
+  "about": "Private Make source (A198). Install protocolKey.js, protocolBody.js, protocolMessage.js and protocolSignature.js as custom IML functions of the same name. Each action signs the exact raw JSON body with the attachment secret. Use read with a pull attachment, separately from the push trigger.",
+  "version": "0.3.0",
+  "base": {
+    "baseUrl": "{{connection.base}}",
+    "headers": {
+      "content-type": "application/json"
+    }
+  },
+  "connection": {
+    "type": "basic",
+    "parameters": [
+      {
+        "name": "base",
+        "type": "url",
+        "label": "Base URL",
+        "required": true,
+        "help": "The consumer's conventional door (spec/12)."
+      },
+      {
+        "name": "key",
+        "type": "password",
+        "label": "Key",
+        "required": true,
+        "help": "`<consumer>/dk_…`, issued by its authority."
+      }
+    ]
+  },
+  "webhooks": {
+    "ab_ante": {
+      "type": "dedicated",
+      "attach": {
+        "url": "/key/attach",
+        "method": "POST",
+        "headers": {
+          "x-ab-ante-key": "{{connection.key}}"
+        },
+        "body": {
+          "platform": "make",
+          "endpoint": "{{webhook.url}}",
+          "spaces": "{{split(parameters.spaces; ',')}}",
+          "ab_ante": "push",
+          "ad_hoc": "push"
+        },
+        "response": {
+          "data": {
+            "attachment": "{{body.attachment}}",
+            "secret": "{{body.secret}}",
+            "observe": "{{body.observe}}"
+          }
+        }
+      },
+      "detach": {
+        "url": "/key/detach",
+        "method": "POST",
+        "headers": {
+          "x-ab-ante-key": "{{connection.key}}"
+        },
+        "body": {
+          "ticket": "{{last(split(webhook.attachment; '/'))}}"
+        }
+      },
+      "parameters": [
+        {
+          "name": "spaces",
+          "type": "text",
+          "label": "Spaces",
+          "default": "board.solicitation",
+          "help": "Comma-separated spaces or genres."
+        }
+      ],
+      "condition": "{{protocolSignature(headers.'webhook-id'; headers.'webhook-timestamp'; headers.'webhook-signature'; sha256(headers.'webhook-id' + '.' + headers.'webhook-timestamp' + '.' + body; 'base64'; protocolKey(webhook.secret); 'base64'); formatDate(now; 'X'); body)}}",
+      "respond": {
+        "status": "{{if(protocolSignature(headers.'webhook-id'; headers.'webhook-timestamp'; headers.'webhook-signature'; sha256(headers.'webhook-id' + '.' + headers.'webhook-timestamp' + '.' + body; 'base64'; protocolKey(webhook.secret); 'base64'); formatDate(now; 'X'); body); 200; 401)}}"
+      },
+      "output": {
+        "id": "{{headers.'webhook-id'}}",
+        "message": "{{protocolMessage(body)}}"
+      }
+    }
+  },
+  "modules": {
+    "watchPrepared": {
+      "type": "instant_trigger",
+      "label": "Watch What Was Prepared (ab ante)",
+      "webhook": "ab_ante",
+      "output": {
+        "id": "{{body.id}}",
+        "message": "{{body.message}}",
+        "kind": "{{body.message.kind}}",
+        "spec": "{{body.message.spec}}"
+      },
+      "uid": "{{headers.'webhook-id'}}"
+    },
+    "reply": {
+      "type": "action",
+      "label": "Reply to a Solicitation (ad hoc, dictated)",
+      "parameters": [
+        {
+          "name": "attachment",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "secret",
+          "type": "password",
+          "required": true
+        },
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "help": "Your own id: the consumer records it once."
+        },
+        {
+          "name": "solicitation",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "answer",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "outcome",
+          "type": "select",
+          "options": [
+            "accept",
+            "decline",
+            "cancel"
+          ],
+          "required": true
+        },
+        {
+          "name": "expected",
+          "type": "text",
+          "help": "One value of the expected list (accept only)."
+        },
+        {
+          "name": "codes",
+          "type": "array",
+          "required": false,
+          "label": "Codes",
+          "help": "Only keys and printable ASCII values within the bounds named by the solicitation. Omit for a reply without codes.",
+          "spec": [
+            {
+              "name": "key",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "value",
+              "type": "text",
+              "required": true
+            }
+          ]
+        }
+      ],
+      "communication": {
+        "url": "/reply",
+        "method": "POST",
+        "headers": {
+          "x-ab-ante-attachment": "{{parameters.attachment}}",
+          "webhook-id": "{{parameters.id}}",
+          "webhook-timestamp": "{{temp.stamp}}",
+          "webhook-signature": "v1,{{sha256(parameters.id + '.' + temp.stamp + '.' + temp.wire; 'base64'; protocolKey(parameters.secret); 'base64')}}"
+        },
+        "body": "{{temp.wire}}",
+        "temp": {
+          "wire": "{{protocolBody('reply'; parameters)}}",
+          "stamp": "{{formatDate(now; 'X')}}"
+        },
+        "type": "raw"
+      }
+    },
+    "raiseHand": {
+      "type": "action",
+      "label": "Raise a Hand (ad hoc, dictated)",
+      "parameters": [
+        {
+          "name": "attachment",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "secret",
+          "type": "password",
+          "required": true
+        },
+        {
+          "name": "id",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "space",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "codes",
+          "type": "array",
+          "required": true,
+          "label": "Codes",
+          "help": "Whose hand: the person's token or handle (A205), in ascending key order.",
+          "spec": [
+            {
+              "name": "key",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "value",
+              "type": "text",
+              "required": true
+            }
+          ]
+        }
+      ],
+      "communication": {
+        "url": "/ask",
+        "method": "POST",
+        "headers": {
+          "x-ab-ante-attachment": "{{parameters.attachment}}",
+          "webhook-id": "{{parameters.id}}",
+          "webhook-timestamp": "{{temp.stamp}}",
+          "webhook-signature": "v1,{{sha256(parameters.id + '.' + temp.stamp + '.' + temp.wire; 'base64'; protocolKey(parameters.secret); 'base64')}}"
+        },
+        "body": "{{temp.wire}}",
+        "temp": {
+          "wire": "{{protocolBody('ask'; parameters)}}",
+          "stamp": "{{formatDate(now; 'X')}}"
+        },
+        "type": "raw"
+      }
+    },
+    "reportObservation": {
+      "type": "action",
+      "label": "Report an Observation (generated)",
+      "parameters": [
+        {
+          "name": "observe",
+          "type": "text",
+          "required": true,
+          "help": "The observation path the consumer named at attachment (`observe`, A204)."
+        },
+        {
+          "name": "attachment",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "secret",
+          "type": "password",
+          "required": true
+        },
+        {
+          "name": "id",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "space",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "codes",
+          "type": "array",
+          "required": true,
+          "label": "Codes",
+          "help": "Codes only, of the consumer's profile, in ascending key order.",
+          "spec": [
+            {
+              "name": "key",
+              "type": "text",
+              "required": true
+            },
+            {
+              "name": "value",
+              "type": "text",
+              "required": true
+            }
+          ]
+        }
+      ],
+      "communication": {
+        "url": "{{parameters.observe}}",
+        "method": "POST",
+        "headers": {
+          "x-ab-ante-attachment": "{{parameters.attachment}}",
+          "webhook-id": "{{parameters.id}}",
+          "webhook-timestamp": "{{temp.stamp}}",
+          "webhook-signature": "v1,{{sha256(parameters.id + '.' + temp.stamp + '.' + temp.wire; 'base64'; protocolKey(parameters.secret); 'base64')}}"
+        },
+        "body": "{{temp.wire}}",
+        "temp": {
+          "wire": "{{protocolBody('observation'; parameters)}}",
+          "stamp": "{{formatDate(now; 'X')}}"
+        },
+        "type": "raw"
+      }
+    },
+    "read": {
+      "type": "action",
+      "label": "Read one half (pull)",
+      "parameters": [
+        {
+          "name": "attachment",
+          "type": "text",
+          "required": true
+        },
+        {
+          "name": "secret",
+          "type": "password",
+          "required": true
+        },
+        {
+          "name": "id",
+          "type": "text",
+          "required": true,
+          "help": "Fresh webhook id for each request."
+        },
+        {
+          "name": "half",
+          "type": "select",
+          "required": true,
+          "options": [
+            "ab_ante",
+            "ad_hoc"
+          ]
+        },
+        {
+          "name": "cursor",
+          "type": "text",
+          "help": "Omit on first read. Keep a separate cursor for each half. Restart without it on READ_LAPSED."
+        }
+      ],
+      "communication": {
+        "url": "/read",
+        "method": "POST",
+        "headers": {
+          "x-ab-ante-attachment": "{{parameters.attachment}}",
+          "webhook-id": "{{parameters.id}}",
+          "webhook-timestamp": "{{temp.stamp}}",
+          "webhook-signature": "v1,{{sha256(parameters.id + '.' + temp.stamp + '.' + temp.wire; 'base64'; protocolKey(parameters.secret); 'base64')}}"
+        },
+        "body": "{{temp.wire}}",
+        "response": {
+          "output": "{{body}}"
+        },
+        "temp": {
+          "wire": "{{protocolBody('read'; parameters)}}",
+          "stamp": "{{formatDate(now; 'X')}}"
+        },
+        "type": "raw"
+      }
+    }
+  },
+  "open": [
+    "The IML of the signature (`sha256` keyed HMAC, base64) is written from Make's documented functions and was not run in Make: to confirm in Make's developer platform before anything is published (lot P3).",
+    "Before publication verify the raw bytes, custom IML function, signature, trigger verification, replay window and relative observation path in Make. The consumer must check reply bounds against its original solicitation.",
+    "Push requires the original JSON as text in body and the attachment secret in webhook.secret. A parsed body is rejected. Use pull until these are proven in Make."
+  ]
+}

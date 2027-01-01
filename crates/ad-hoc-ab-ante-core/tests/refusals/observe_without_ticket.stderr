@@ -1,0 +1,11 @@
+error[E0451]: fields `level`, `retention` and `granted_by` of struct `Observant` are private
+ --> tests/refusals/observe_without_ticket.rs:7:9
+  |
+6 |     let _o = Observant {
+  |              --------- in this type
+7 |         level: ObservationLevel::Shadow,
+  |         ^^^^^ private field
+8 |         retention: Retention::None,
+  |         ^^^^^^^^^ private field
+9 |         granted_by: Authority::InProcess,
+  |         ^^^^^^^^^^ private field

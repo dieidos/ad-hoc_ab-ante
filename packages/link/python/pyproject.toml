@@ -1,0 +1,19 @@
+[project]
+name = "ad-hoc-ab-ante-link"
+version = "1.0.0"
+description = "A private link between two programs, over any road that carries text: listen, connect, publish, subscribe, call, close."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = ["wasmtime>=51"]
+classifiers = ["Private :: Do Not Upload"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["ad_hoc_ab_ante_link"]
+
+[tool.setuptools.package-data]
+ad_hoc_ab_ante_link = ["ad_hoc_ab_ante.wasm"]

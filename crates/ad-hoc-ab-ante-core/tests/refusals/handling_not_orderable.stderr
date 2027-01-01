@@ -1,0 +1,13 @@
+error[E0369]: binary operation `<` cannot be applied to type `Handling`
+  --> tests/refusals/handling_not_orderable.rs:10:15
+   |
+10 |     let _ = a < b;
+   |             - ^ - Handling
+   |             |
+   |             Handling
+   |
+note: `Handling` does not implement `PartialOrd`
+  --> src/handling.rs
+   |
+   | pub struct Handling {
+   | ^^^^^^^^^^^^^^^^^^^ `Handling` is defined in another crate

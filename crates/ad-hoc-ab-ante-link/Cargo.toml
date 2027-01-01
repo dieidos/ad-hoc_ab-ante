@@ -1,0 +1,22 @@
+[package]
+name         = "ad-hoc-ab-ante-link"
+description  = "The ad hoc & ab ante protocol in twelve words: a private link between two programs, over any road that carries text."
+version.workspace      = true
+edition.workspace      = true
+license.workspace      = true
+repository.workspace   = true
+readme       = "README.md"
+rust-version = "1.75"
+
+# NOT PUBLISHED - owner's decision, the motive in A99.
+publish = false
+
+[dependencies]
+ad-hoc-ab-ante-core     = { path = "../ad-hoc-ab-ante-core", version = "1.0.0" }
+ad-hoc-ab-ante-envelope = { path = "../ad-hoc-ab-ante-envelope", version = "1.0.0" }
+ad-hoc-ab-ante-http     = { path = "../ad-hoc-ab-ante-http", version = "1.0.0" }
+ad-hoc-ab-ante-zone     = { path = "../ad-hoc-ab-ante-zone", version = "1.0.0" }
+ed25519-dalek           = { version = "2" }
+getrandom               = { version = "0.2" }
+serde_json              = { version = "1", features = ["float_roundtrip", "raw_value"] }
+zeroize                 = { version = "1" }

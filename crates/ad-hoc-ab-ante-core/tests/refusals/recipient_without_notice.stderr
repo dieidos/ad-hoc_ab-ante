@@ -1,0 +1,11 @@
+error[E0639]: cannot create non-exhaustive variant using struct expression
+  --> tests/refusals/recipient_without_notice.rs:13:33
+   |
+13 |       let _a: Audience<Awaited> = Audience::Addressed {
+   |  _________________________________^
+14 | |         recipient: Recipient::Person(Actor("quelqu-un".into())),
+15 | |         expiry: Expiry { deadline: Timestamp::from_raw(1), lapse: Lapse::Remind },
+16 | |         reason: Reason("parce que".into()),
+17 | |         expected: Awaited::Opinion,
+18 | |     };
+   | |_____^

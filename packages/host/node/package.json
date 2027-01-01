@@ -1,0 +1,13 @@
+{
+  "name": "ad-hoc-ab-ante-host",
+  "version": "0.1.0",
+  "description": "What stands behind the door of the ad hoc & ab ante protocol: seats, queues, open questions, over memory or one SQLite file.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts", "./sqlite": "./src/sqlite.ts" },
+  "engines": { "node": ">=22.6" },
+  "scripts": {
+    "test": "node --experimental-strip-types --no-warnings --test test/host.test.ts test/two-languages.test.ts"
+  }
+}

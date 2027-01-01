@@ -1,0 +1,12 @@
+error[E0423]: cannot initialize a tuple struct which contains private fields
+ --> tests/refusals/retention_without_consent.rs:5:29
+  |
+5 |     let _r = Retention::For(BoundedDuration(30));
+  |                             ^^^^^^^^^^^^^^^
+  |
+  = note: a struct named `BoundedDuration` exists in another namespace
+note: constructor is not visible here due to private fields
+ --> src/observation.rs
+  |
+  | pub struct BoundedDuration(u64);
+  |                            ^^^ private field

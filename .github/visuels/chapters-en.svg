@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 432" width="1000" height="432" role="img" aria-labelledby="t d">
+<title id="t">The 19 chapters at a glance</title><desc id="d">The 19 chapters in five groups: understand, meet, work, carry, check.</desc>
+<style>*{animation:none!important}@media (prefers-color-scheme:dark){[fill="#241A2E"]{fill:#F0F2F5}[stroke="#241A2E"]{stroke:#F0F2F5}[fill="#5C5364"]{fill:#8B95A8}[stroke="#5C5364"]{stroke:#8B95A8}[fill="#2F4E85"]{fill:#8FAADC}[stroke="#2F4E85"]{stroke:#8FAADC}[fill="#6B4A88"]{fill:#CFAFE7}[stroke="#6B4A88"]{stroke:#CFAFE7}[fill="#7A5A00"]{fill:#FFD965}[stroke="#7A5A00"]{stroke:#FFD965}[fill="#3C6B2A"]{fill:#A9D18E}[stroke="#3C6B2A"]{stroke:#A9D18E}[fill="#A85F3E"]{fill:#F2BFA3}[stroke="#A85F3E"]{stroke:#F2BFA3}[fill="#E8EBF6"]{fill:#202835}[stroke="#E8EBF6"]{stroke:#202835}[fill="#F3ECF8"]{fill:#2A2936}[stroke="#F3ECF8"]{stroke:#2A2936}[fill="#FBF3E2"]{fill:#312F23}[stroke="#FBF3E2"]{stroke:#312F23}[fill="#ECF1E8"]{fill:#242E29}[stroke="#ECF1E8"]{stroke:#242E29}[fill="#F9F2F2"]{fill:#2F2B2C}[stroke="#F9F2F2"]{stroke:#2F2B2C}[fill="#FAF8FB"]{fill:#0D1117}[stroke="#FAF8FB"]{stroke:#0D1117}[fill="#FFFFFF"]{fill:#151A24}[stroke="#FFFFFF"]{stroke:#151A24}[fill="#C8C0D0"]{fill:#4A5163}[stroke="#C8C0D0"]{stroke:#4A5163}}</style>
+<rect width="1000" height="432" rx="18" fill="#FAF8FB"/>
+<text x="500" y="44" text-anchor="middle" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="25" font-weight="600" fill="#241A2E">The 19 chapters at a glance</text>
+<rect x="24" y="72" width="176" height="50" rx="25" fill="#F3ECF8" stroke="#6B4A88" stroke-width="1.9"/>
+<text x="112" y="104" text-anchor="middle" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="19" font-weight="700" fill="#241A2E">Understand</text>
+<path d="M202 97 H216 M208 90 L217 97 L208 104" fill="none" stroke="#5C5364" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="138" width="176" height="46" rx="12" fill="#FFFFFF" stroke="#6B4A88" stroke-width="1.9"/>
+<text x="38" y="167" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#6B4A88">11</text>
+<text x="66" y="167" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="600" fill="#241A2E">The rhizome</text>
+<rect x="24" y="194" width="176" height="46" rx="12" fill="#FFFFFF" stroke="#6B4A88" stroke-width="1.9"/>
+<text x="38" y="223" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#6B4A88">07</text>
+<text x="66" y="223" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="600" fill="#241A2E">Three cousins</text>
+<rect x="24" y="250" width="176" height="46" rx="12" fill="#FFFFFF" stroke="#6B4A88" stroke-width="1.9"/>
+<text x="38" y="279" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#6B4A88">00</text>
+<text x="66" y="279" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="600" fill="#241A2E">The sketch</text>
+<rect x="218" y="72" width="176" height="50" rx="25" fill="#FBF3E2" stroke="#7A5A00" stroke-width="1.9"/>
+<text x="306" y="104" text-anchor="middle" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="19" font-weight="700" fill="#241A2E">Meet</text>
+<path d="M396 97 H410 M402 90 L411 97 L402 104" fill="none" stroke="#5C5364" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="218" y="138" width="176" height="46" rx="12" fill="#FFFFFF" stroke="#7A5A00" stroke-width="1.9"/>
+<text x="232" y="167" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#7A5A00">14</text>
+<text x="260" y="167" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="600" fill="#241A2E">The meeting</text>
+<rect x="218" y="194" width="176" height="46" rx="12" fill="#FFFFFF" stroke="#7A5A00" stroke-width="1.9"/>
+<text x="232" y="223" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#7A5A00">15</text>
+<text x="260" y="223" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="600" fill="#241A2E">The agreement</text>
+<rect x="218" y="250" width="176" height="46" rx="12" fill="#FFFFFF" stroke="#7A5A00" stroke-width="1.9"/>
+<text x="232" y="279" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#7A5A00">19</text>
+<text x="260" y="279" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="600" fill="#241A2E">The link</text>
+<rect x="218" y="306" width="176" height="46" rx="12" fill="#FFFFFF" stroke="#7A5A00" stroke-width="1.9"/>
+<text x="232" y="335" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#7A5A00">16</text>
+<text x="260" y="335" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="600" fill="#241A2E">Leaving</text>
+<rect x="412" y="72" width="176" height="50" rx="25" fill="#E8EBF6" stroke="#2F4E85" stroke-width="1.9"/>
+<text x="500" y="104" text-anchor="middle" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="19" font-weight="700" fill="#241A2E">Work</text>
+<path d="M590 97 H604 M596 90 L605 97 L596 104" fill="none" stroke="#5C5364" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="412" y="138" width="176" height="46" rx="12" fill="#FFFFFF" stroke="#2F4E85" stroke-width="1.9"/>
+<text x="426" y="167" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#2F4E85">02</text>
+<text x="454" y="167" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="600" fill="#241A2E">The core</text>
+<rect x="412" y="194" width="176" height="46" rx="12" fill="#FFFFFF" stroke="#2F4E85" stroke-width="1.9"/>
+<text x="426" y="223" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#2F4E85">17</text>
+<text x="454" y="223" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="600" fill="#241A2E">The loop</text>
+<rect x="412" y="250" width="176" height="46" rx="12" fill="#FFFFFF" stroke="#2F4E85" stroke-width="1.9"/>
+<text x="426" y="279" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#2F4E85">04</text>
+<text x="454" y="279" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="600" fill="#241A2E">The spaces</text>
+<rect x="606" y="72" width="176" height="50" rx="25" fill="#ECF1E8" stroke="#3C6B2A" stroke-width="1.9"/>
+<text x="694" y="104" text-anchor="middle" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="19" font-weight="700" fill="#241A2E">Carry</text>
+<path d="M784 97 H798 M790 90 L799 97 L790 104" fill="none" stroke="#5C5364" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="606" y="138" width="176" height="46" rx="12" fill="#FFFFFF" stroke="#3C6B2A" stroke-width="1.9"/>
+<text x="620" y="167" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#3C6B2A">12</text>
+<text x="648" y="167" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="600" fill="#241A2E">Over HTTP</text>
+<rect x="606" y="194" width="176" height="46" rx="12" fill="#FFFFFF" stroke="#3C6B2A" stroke-width="1.9"/>
+<text x="620" y="223" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#3C6B2A">13</text>
+<text x="648" y="223" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="600" fill="#241A2E">The held read</text>
+<rect x="606" y="250" width="176" height="46" rx="12" fill="#FFFFFF" stroke="#3C6B2A" stroke-width="1.9"/>
+<text x="620" y="279" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#3C6B2A">10</text>
+<text x="648" y="279" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="600" fill="#241A2E">The envelope</text>
+<rect x="606" y="306" width="176" height="46" rx="12" fill="#FFFFFF" stroke="#3C6B2A" stroke-width="1.9"/>
+<text x="620" y="335" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#3C6B2A">03</text>
+<text x="648" y="335" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="600" fill="#241A2E">Over MCP</text>
+<rect x="606" y="362" width="176" height="46" rx="12" fill="#FFFFFF" stroke="#3C6B2A" stroke-width="1.9"/>
+<text x="620" y="391" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#3C6B2A">18</text>
+<text x="648" y="391" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="600" fill="#241A2E">Hosting</text>
+<rect x="800" y="72" width="176" height="50" rx="25" fill="#FAF8FB" stroke="#5C5364" stroke-width="1.9"/>
+<text x="888" y="104" text-anchor="middle" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="19" font-weight="700" fill="#241A2E">Check</text>
+<rect x="800" y="138" width="176" height="46" rx="12" fill="#FFFFFF" stroke="#5C5364" stroke-width="1.9"/>
+<text x="814" y="167" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#5C5364">05</text>
+<text x="842" y="167" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="600" fill="#241A2E">Conformity</text>
+<rect x="800" y="194" width="176" height="46" rx="12" fill="#FFFFFF" stroke="#5C5364" stroke-width="1.9"/>
+<text x="814" y="223" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#5C5364">08</text>
+<text x="842" y="223" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="600" fill="#241A2E">Test bench</text>
+<rect x="800" y="250" width="176" height="46" rx="12" fill="#FFFFFF" stroke="#5C5364" stroke-width="1.9"/>
+<text x="814" y="279" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#5C5364">06</text>
+<text x="842" y="279" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="600" fill="#241A2E">Amendments</text>
+<rect x="800" y="306" width="176" height="46" rx="12" fill="#FFFFFF" stroke="#5C5364" stroke-width="1.9"/>
+<text x="814" y="335" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#5C5364">09</text>
+<text x="842" y="335" text-anchor="start" font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="15.5" font-weight="600" fill="#241A2E">Depending</text>
+</svg>

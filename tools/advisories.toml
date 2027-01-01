@@ -1,0 +1,10 @@
+# What the chain asks of the dependencies: no advisory known against them, but these, each with its reason.
+# An exception names one advisory. When its reason ends, so does the exception.
+[advisories]
+yanked = "warn"
+ignore = [
+  { id = "RUSTSEC-2026-0620", reason = "curve25519-dalek 4.1: only a build by a nightly Rust, on a processor with AVX-512. The protocol is built by the stable one. The corrected version, 5.1, asks for Rust 1.85, above the floor of these crates." },
+  { id = "RUSTSEC-2024-0436", reason = "paste: no longer maintained, no fault known. It comes with uniffi, for the crate ad-hoc-ab-ante-ffi alone." },
+  { id = "RUSTSEC-2025-0141", reason = "bincode: no longer maintained, no fault known. It comes with uniffi, for the crate ad-hoc-ab-ante-ffi alone." },
+  { id = "RUSTSEC-2026-0374", reason = "basic-toml: no longer maintained, no fault known. It comes with uniffi, for the crate ad-hoc-ab-ante-ffi alone, and with trybuild, for trials." },
+]

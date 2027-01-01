@@ -1,0 +1,4 @@
+input.space=test.thing
+input.words=one,two,three
+input.seed=1000
+trajectory.ids=57ec4beab1f94d25cfa40e461183b1cb,8159d25807fb45f95fb275f2c1ea4cc0,8079a59414f8750049e1542c959d03c8

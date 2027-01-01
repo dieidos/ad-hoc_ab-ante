@@ -1,0 +1,13 @@
+{
+  "name": "ad-hoc-ab-ante-http",
+  "version": "0.1.0",
+  "description": "The HTTP binding of the ad hoc & ab ante protocol: both halves, Standard Webhooks signatures, strict reading, the destination guard.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./src/index.ts", "./client": "./src/client.ts", "./destination": "./src/destination.ts", "./zone": "./src/zone.ts" },
+  "engines": { "node": ">=22.6" },
+  "scripts": {
+    "test": "node --experimental-strip-types --no-warnings --test test/vectors.test.ts test/client.test.ts test/held.test.ts test/one-text.test.ts test/link.test.ts test/receipt.test.ts test/zone.test.ts"
+  }
+}
